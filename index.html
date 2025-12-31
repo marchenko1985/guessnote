@@ -151,7 +151,15 @@
       #cheat-sheet {
         margin-top: 30px;
         padding-top: 20px;
+        padding-bottom: 40px;
         border-top: 2px solid #1A237E;
+      }
+      .examples-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+        justify-content: center;
+        margin-top: 20px;
       }
       .reference-container {
         margin: 15px auto;
@@ -159,9 +167,20 @@
       .reference-label {
         font-size: 14px;
         color: #1A237E;
-        margin-top: 5px;
-        margin-bottom: 5px;
+        margin-top: 0;
+        margin-bottom: 8px;
         font-weight: 500;
+      }
+      .example-card {
+        background-color: #FFFFFF;
+        border: 1px solid #1A237E;
+        border-radius: 8px;
+        padding: 15px;
+        width: 280px;
+        flex-shrink: 0;
+      }
+      .example-card .reference-label {
+        text-align: center;
       }
     </style>
   </head>
@@ -231,18 +250,47 @@
         </ul>
       </div>
 
-      <p class="reference-label">Anchor notes to remember:</p>
-      <div id="ref-anchors" class="reference-container"></div>
-      <p class="reference-label">Notes on spaces:</p>
-      <div id="ref-spaces" class="reference-container"></div>
-      <p class="reference-label">Notes on lines:</p>
-      <div id="ref-lines" class="reference-container"></div>
-      <p class="reference-label">A notes across octaves:</p>
-      <div id="ref-a-notes" class="reference-container"></div>
-      <p class="reference-label">Middle C (C4) on both clefs:</p>
-      <div id="ref-c4" class="reference-container"></div>
-      <p class="reference-label">C notes across octaves:</p>
-      <div id="ref-c-notes" class="reference-container"></div>
+      <div class="examples-container">
+        <div class="example-card">
+          <p class="reference-label">Anchor notes to remember</p>
+          <div id="ref-anchors" class="reference-container"></div>
+        </div>
+
+        <div class="example-card">
+          <p class="reference-label">Notes on spaces</p>
+          <div id="ref-spaces" class="reference-container"></div>
+        </div>
+
+        <div class="example-card">
+          <p class="reference-label">Notes on lines</p>
+          <div id="ref-lines" class="reference-container"></div>
+        </div>
+
+        <div class="example-card">
+          <p class="reference-label">FACE mnemonic (Treble spaces)</p>
+          <div id="ref-face" class="reference-container"></div>
+        </div>
+
+        <div class="example-card">
+          <p class="reference-label">All Cows Eat Grass (Bass spaces)</p>
+          <div id="ref-aceg" class="reference-container"></div>
+        </div>
+
+        <div class="example-card">
+          <p class="reference-label">A notes across octaves</p>
+          <div id="ref-a-notes" class="reference-container"></div>
+        </div>
+
+        <div class="example-card">
+          <p class="reference-label">Middle C (C4) on both clefs</p>
+          <div id="ref-c4" class="reference-container"></div>
+        </div>
+
+        <div class="example-card">
+          <p class="reference-label">C notes across octaves</p>
+          <div id="ref-c-notes" class="reference-container"></div>
+        </div>
+      </div>
     </section>
 
     <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.5/build/cjs/vexflow.js"></script>
@@ -277,6 +325,8 @@
         renderAnchorNotes(notation);
         renderSpacesExample(notation);
         renderLinesExample(notation);
+        renderFACEExample(notation);
+        renderACEGExample(notation);
         renderANotesExample(notation);
         renderC4Example(notation);
         renderCNotesExample(notation);
@@ -449,7 +499,107 @@
         connector.setType("single").setContext(context).draw();
       }
 
-      // 4. A notes across octaves
+      // 4. FACE mnemonic - Treble clef spaces (F, A, C, E)
+      function renderFACEExample(notation = 'letter') {
+        const container = document.getElementById("ref-face");
+        container.innerHTML = ""; // Clear previous rendering
+        const { Renderer, Stave, StaveNote, Voice, Formatter, StaveConnector, Annotation } = Vex.Flow;
+
+        const renderer = new Renderer(container, Renderer.Backends.SVG);
+        renderer.resize(240, 200);
+        const context = renderer.getContext();
+
+        // Treble stave with F, A, C, E (spaces) as quarter notes
+        const trebleStave = new Stave(20, 20, 200);
+        trebleStave.addClef("treble").setContext(context).draw();
+
+        const trebleNotes = [
+          new StaveNote({ keys: ["f/4"], duration: "q", clef: "treble" }),
+          new StaveNote({ keys: ["a/4"], duration: "q", clef: "treble" }),
+          new StaveNote({ keys: ["c/5"], duration: "q", clef: "treble" }),
+          new StaveNote({ keys: ["e/5"], duration: "q", clef: "treble" })
+        ];
+
+        const trebleLabels = [
+          getNoteLabel('F', 4, notation),
+          getNoteLabel('A', 4, notation),
+          getNoteLabel('C', 5, notation),
+          getNoteLabel('E', 5, notation)
+        ];
+
+        trebleNotes.forEach((note, i) => {
+          const annotation = new Annotation(trebleLabels[i]);
+          annotation.setVerticalJustification(Annotation.VerticalJustify.BOTTOM);
+          note.addModifier(annotation, 0);
+        });
+
+        const trebleVoice = new Voice({ num_beats: 4, beat_value: 4 });
+        trebleVoice.setMode(Voice.Mode.SOFT);
+        trebleVoice.addTickables(trebleNotes);
+
+        new Formatter().joinVoices([trebleVoice]).format([trebleVoice], 150);
+        trebleVoice.draw(context, trebleStave);
+
+        // Bass stave (empty)
+        const bassStave = new Stave(20, 100, 200);
+        bassStave.addClef("bass").setContext(context).draw();
+
+        // Connect staves
+        const connector = new StaveConnector(trebleStave, bassStave);
+        connector.setType("single").setContext(context).draw();
+      }
+
+      // 5. ACEG - Bass clef spaces (A, C, E, G) - "All Cows Eat Grass"
+      function renderACEGExample(notation = 'letter') {
+        const container = document.getElementById("ref-aceg");
+        container.innerHTML = ""; // Clear previous rendering
+        const { Renderer, Stave, StaveNote, Voice, Formatter, StaveConnector, Annotation } = Vex.Flow;
+
+        const renderer = new Renderer(container, Renderer.Backends.SVG);
+        renderer.resize(240, 200);
+        const context = renderer.getContext();
+
+        // Treble stave (empty)
+        const trebleStave = new Stave(20, 20, 200);
+        trebleStave.addClef("treble").setContext(context).draw();
+
+        // Bass stave with A, C, E, G (spaces) as quarter notes
+        const bassStave = new Stave(20, 100, 200);
+        bassStave.addClef("bass").setContext(context).draw();
+
+        const bassNotes = [
+          new StaveNote({ keys: ["a/2"], duration: "q", clef: "bass" }),
+          new StaveNote({ keys: ["c/3"], duration: "q", clef: "bass" }),
+          new StaveNote({ keys: ["e/3"], duration: "q", clef: "bass" }),
+          new StaveNote({ keys: ["g/3"], duration: "q", clef: "bass" })
+        ];
+
+        const bassLabels = [
+          getNoteLabel('A', 2, notation),
+          getNoteLabel('C', 3, notation),
+          getNoteLabel('E', 3, notation),
+          getNoteLabel('G', 3, notation)
+        ];
+
+        bassNotes.forEach((note, i) => {
+          const annotation = new Annotation(bassLabels[i]);
+          annotation.setVerticalJustification(Annotation.VerticalJustify.BOTTOM);
+          note.addModifier(annotation, 0);
+        });
+
+        const bassVoice = new Voice({ num_beats: 4, beat_value: 4 });
+        bassVoice.setMode(Voice.Mode.SOFT);
+        bassVoice.addTickables(bassNotes);
+
+        new Formatter().joinVoices([bassVoice]).format([bassVoice], 150);
+        bassVoice.draw(context, bassStave);
+
+        // Connect staves
+        const connector = new StaveConnector(trebleStave, bassStave);
+        connector.setType("single").setContext(context).draw();
+      }
+
+      // 6. A notes across octaves
       function renderANotesExample(notation = 'letter') {
         const container = document.getElementById("ref-a-notes");
         container.innerHTML = ""; // Clear previous rendering
@@ -504,7 +654,7 @@
         connector.setType("single").setContext(context).draw();
       }
 
-      // 5. Middle C (C4) on both clefs
+      // 5. Middle C (C4) on both clefs - showing same note on different clefs
       function renderC4Example(notation = 'letter') {
         const container = document.getElementById("ref-c4");
         container.innerHTML = ""; // Clear previous rendering
@@ -514,36 +664,40 @@
         renderer.resize(240, 200);
         const context = renderer.getContext();
 
-        // Treble stave with C4
+        // Treble stave with C4 (first half note) and another C4 (second half note)
         const trebleStave = new Stave(20, 20, 200);
         trebleStave.addClef("treble").setContext(context).draw();
 
-        const trebleNote = new StaveNote({ keys: ["c/4"], duration: "w", clef: "treble" });
+        const trebleNote = new StaveNote({ keys: ["c/4"], duration: "h", clef: "treble" });
         const trebleAnnotation = new Annotation(getNoteLabel('C', 4, notation));
         trebleAnnotation.setVerticalJustification(Annotation.VerticalJustify.BOTTOM);
         trebleNote.addModifier(trebleAnnotation, 0);
 
+        // Add a rest for the second half to show it's on different beats
+        const trebleRest = new StaveNote({ keys: ["b/4"], duration: "hr", clef: "treble" });
+
         const trebleVoice = new Voice({ num_beats: 4, beat_value: 4 });
         trebleVoice.setMode(Voice.Mode.SOFT);
-        trebleVoice.addTickables([trebleNote]);
+        trebleVoice.addTickables([trebleNote, trebleRest]);
 
-        new Formatter().joinVoices([trebleVoice]).format([trebleVoice], 120);
+        new Formatter().joinVoices([trebleVoice]).format([trebleVoice], 150);
         trebleVoice.draw(context, trebleStave);
 
         // Bass stave with C4
         const bassStave = new Stave(20, 100, 200);
         bassStave.addClef("bass").setContext(context).draw();
 
-        const bassNote = new StaveNote({ keys: ["c/4"], duration: "w", clef: "bass" });
+        const bassRest = new StaveNote({ keys: ["d/3"], duration: "hr", clef: "bass" });
+        const bassNote = new StaveNote({ keys: ["c/4"], duration: "h", clef: "bass" });
         const bassAnnotation = new Annotation(getNoteLabel('C', 4, notation));
         bassAnnotation.setVerticalJustification(Annotation.VerticalJustify.BOTTOM);
         bassNote.addModifier(bassAnnotation, 0);
 
         const bassVoice = new Voice({ num_beats: 4, beat_value: 4 });
         bassVoice.setMode(Voice.Mode.SOFT);
-        bassVoice.addTickables([bassNote]);
+        bassVoice.addTickables([bassRest, bassNote]);
 
-        new Formatter().joinVoices([bassVoice]).format([bassVoice], 120);
+        new Formatter().joinVoices([bassVoice]).format([bassVoice], 150);
         bassVoice.draw(context, bassStave);
 
         // Connect staves
@@ -611,6 +765,8 @@
         renderAnchorNotes();
         renderSpacesExample();
         renderLinesExample();
+        renderFACEExample();
+        renderACEGExample();
         renderANotesExample();
         renderC4Example();
         renderCNotesExample();
