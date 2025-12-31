@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Note Memorization Game - Settings</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+        text-align: center;
+        background-color: #FFFBF0;
+        color: #1A1A1A;
+      }
+      .hero-section {
+        margin-bottom: 30px;
+      }
+      .hero-image {
+        max-width: 100%;
+        height: auto;
+        border-radius: 15px;
+        box-shadow: 0 4px 12px rgba(26, 35, 126, 0.15);
+        margin-bottom: 20px;
+      }
+      .cta-title {
+        font-size: 2.5em;
+        color: #1A237E;
+        margin: 20px 0 10px 0;
+        font-weight: bold;
+      }
+      .cta-subtitle {
+        font-size: 1.3em;
+        color: #2196F3;
+        margin: 0 0 20px 0;
+        font-weight: 500;
+      }
+      .description-box {
+        background-color: #FFFFFF;
+        border: 2px solid #2196F3;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 20px 0;
+        text-align: left;
+      }
+      .description-box h2 {
+        color: #1A237E;
+        margin-top: 0;
+      }
+      .description-box p {
+        line-height: 1.6;
+        margin: 10px 0;
+      }
+      .cheat-sheet-description {
+        background-color: #FFC107;
+        color: #1A1A1A;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 20px 0;
+        text-align: left;
+      }
+      .cheat-sheet-description h3 {
+        margin-top: 0;
+        color: #1A237E;
+      }
+      .cheat-sheet-description ul {
+        margin: 10px 0;
+        padding-left: 25px;
+      }
+      .cheat-sheet-description li {
+        margin: 8px 0;
+        line-height: 1.5;
+      }
+      @media (max-width: 768px) {
+        body {
+          padding: 15px;
+        }
+        .cta-title {
+          font-size: 1.8em;
+        }
+        .cta-subtitle {
+          font-size: 1.1em;
+        }
+        .description-box {
+          padding: 15px;
+        }
+        form {
+          padding: 15px;
+        }
+        button[type="submit"] {
+          padding: 12px 30px;
+          font-size: 16px;
+        }
+      }
+      form {
+        margin: 30px 0;
+        padding: 20px;
+        border: 2px solid #1A237E;
+        border-radius: 10px;
+        display: inline-block;
+        text-align: left;
+        background-color: #FFFFFF;
+      }
+      fieldset {
+        border: 1px solid #1A237E;
+        margin: 15px 0;
+        padding: 15px;
+        border-radius: 5px;
+      }
+      legend {
+        font-weight: bold;
+        padding: 0 10px;
+        color: #1A237E;
+      }
+      label {
+        display: block;
+        margin: 10px 0;
+        cursor: pointer;
+      }
+      input[type="radio"] {
+        margin-right: 8px;
+      }
+      input[type="number"] {
+        width: 80px;
+        padding: 5px;
+        font-size: 16px;
+        margin-left: 10px;
+        border: 1px solid #1A237E;
+        border-radius: 3px;
+      }
+      button[type="submit"] {
+        padding: 15px 40px;
+        font-size: 18px;
+        cursor: pointer;
+        border: 2px solid #2196F3;
+        background: #2196F3;
+        color: white;
+        border-radius: 5px;
+        margin-top: 15px;
+        width: 100%;
+        font-weight: bold;
+      }
+      button[type="submit"]:hover {
+        background: #1976D2;
+        border-color: #1976D2;
+      }
+      #cheat-sheet {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 2px solid #1A237E;
+      }
+      .reference-container {
+        margin: 15px auto;
+      }
+      .reference-label {
+        font-size: 14px;
+        color: #1A237E;
+        margin-top: 5px;
+        margin-bottom: 5px;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hero-section">
+      <img src="image.png" alt="Guess the Note" class="hero-image" />
+      <h1 class="cta-title">Master Music Reading!</h1>
+      <p class="cta-subtitle">Learn to read notes on the grand staff in minutes</p>
+    </div>
+
+    <div class="description-box">
+      <h2>What is this game?</h2>
+      <p>This interactive game helps you quickly memorize note positions on the grand staff (treble and bass clefs). Perfect for beginners and anyone who wants to improve their sight-reading skills!</p>
+      <p><strong>How it works:</strong> You'll see random notes displayed on a musical staff. Simply identify the note by clicking the correct button or pressing the corresponding key on your keyboard. Get instant feedback and track your progress!</p>
+      <p><strong>Why it's effective:</strong> Repetition and instant feedback are the keys to learning. Our game uses proven techniques to help your brain quickly recognize note patterns.</p>
+    </div>
+
+    <form method="GET" action="game.html">
+      <fieldset>
+        <legend>Choose Practice Mode</legend>
+        <label>
+          <input type="radio" name="clef" value="treble" />
+          Treble Clef Only (C4-C6)
+        </label>
+        <label>
+          <input type="radio" name="clef" value="bass" />
+          Bass Clef Only (C2-C4)
+        </label>
+        <label>
+          <input type="radio" name="clef" value="both" checked />
+          Both Clefs (C2-C6)
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Notation System</legend>
+        <label>
+          <input type="radio" name="notation" value="letter" checked onchange="rerenderCheatSheets()" />
+          Letter Names (C, D, E, F, G, A, B)
+        </label>
+        <label>
+          <input type="radio" name="notation" value="solfege" onchange="rerenderCheatSheets()" />
+          Solfege (Do, Re, Mi, Fa, Sol, La, Si)
+        </label>
+      </fieldset>
+
+      <label>
+        Number of Rounds:
+        <input type="number" name="rounds" value="10" min="1" max="100" />
+      </label>
+
+      <button type="submit">Start Game</button>
+    </form>
+
+    <section id="cheat-sheet">
+      <h2>Quick Reference</h2>
+
+      <div class="cheat-sheet-description">
+        <h3>How to Memorize Notes Faster</h3>
+        <p>Use these proven memorization techniques:</p>
+        <ul>
+          <li><strong>Start with anchor notes:</strong> G4 on the treble clef (2nd line) and F3 on the bass clef (4th line). These are the foundation!</li>
+          <li><strong>Learn the patterns:</strong> Notes on lines and spaces follow alphabetical order. Once you know one, you can count up or down.</li>
+          <li><strong>Use mnemonics:</strong> "Every Good Boy Does Fine" for treble lines, "FACE" for treble spaces.</li>
+          <li><strong>Practice daily:</strong> Just 5-10 minutes a day will dramatically improve your sight-reading speed.</li>
+          <li><strong>Focus on one clef at a time:</strong> Master treble or bass first, then combine them.</li>
+        </ul>
+      </div>
+
+      <p class="reference-label">Anchor notes to remember:</p>
+      <div id="ref-anchors" class="reference-container"></div>
+      <p class="reference-label">Notes on spaces:</p>
+      <div id="ref-spaces" class="reference-container"></div>
+      <p class="reference-label">Notes on lines:</p>
+      <div id="ref-lines" class="reference-container"></div>
+      <p class="reference-label">A notes across octaves:</p>
+      <div id="ref-a-notes" class="reference-container"></div>
+      <p class="reference-label">Middle C (C4) on both clefs:</p>
+      <div id="ref-c4" class="reference-container"></div>
+      <p class="reference-label">C notes across octaves:</p>
+      <div id="ref-c-notes" class="reference-container"></div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.5/build/cjs/vexflow.js"></script>
+    <script>
+      // Helper function to convert note labels based on notation system
+      function getNoteLabel(noteName, octave, notation) {
+        const solfegeMap = {
+          'C': 'Do',
+          'D': 'Re',
+          'E': 'Mi',
+          'F': 'Fa',
+          'G': 'Sol',
+          'A': 'La',
+          'B': 'Si'
+        };
+
+        if (notation === 'solfege') {
+          return solfegeMap[noteName] + octave;
+        }
+        return noteName + octave;
+      }
+
+      // Get current notation setting
+      function getCurrentNotation() {
+        const checked = document.querySelector('input[name="notation"]:checked');
+        return checked ? checked.value : 'letter';
+      }
+
+      // Re-render all cheat sheets when notation changes
+      function rerenderCheatSheets() {
+        const notation = getCurrentNotation();
+        renderAnchorNotes(notation);
+        renderSpacesExample(notation);
+        renderLinesExample(notation);
+        renderANotesExample(notation);
+        renderC4Example(notation);
+        renderCNotesExample(notation);
+      }
+
+      // 1. Anchor notes: G4 and F3 on grand staff
+      function renderAnchorNotes(notation = 'letter') {
+        const container = document.getElementById("ref-anchors");
+        container.innerHTML = ""; // Clear previous rendering
+        const { Renderer, Stave, StaveNote, Voice, Formatter, StaveConnector, Annotation } = Vex.Flow;
+
+        const renderer = new Renderer(container, Renderer.Backends.SVG);
+        renderer.resize(240, 200);
+        const context = renderer.getContext();
+
+        // Treble stave with G4
+        const trebleStave = new Stave(20, 20, 200);
+        trebleStave.addClef("treble").setContext(context).draw();
+
+        const trebleNote = new StaveNote({
+          keys: ["g/4"],
+          duration: "w",
+          clef: "treble",
+        });
+
+        const trebleAnnotation = new Annotation(getNoteLabel('G', 4, notation));
+        trebleAnnotation.setVerticalJustification(Annotation.VerticalJustify.BOTTOM);
+        trebleNote.addModifier(trebleAnnotation, 0);
+
+        const trebleVoice = new Voice({ num_beats: 4, beat_value: 4 });
+        trebleVoice.setMode(Voice.Mode.SOFT);
+        trebleVoice.addTickables([trebleNote]);
+
+        new Formatter().joinVoices([trebleVoice]).format([trebleVoice], 120);
+        trebleVoice.draw(context, trebleStave);
+
+        // Bass stave with F3
+        const bassStave = new Stave(20, 100, 200);
+        bassStave.addClef("bass").setContext(context).draw();
+
+        const bassNote = new StaveNote({
+          keys: ["f/3"],
+          duration: "w",
+          clef: "bass",
+        });
+
+        const bassAnnotation = new Annotation(getNoteLabel('F', 3, notation));
+        bassAnnotation.setVerticalJustification(Annotation.VerticalJustify.BOTTOM);
+        bassNote.addModifier(bassAnnotation, 0);
+
+        const bassVoice = new Voice({ num_beats: 4, beat_value: 4 });
+        bassVoice.setMode(Voice.Mode.SOFT);
+        bassVoice.addTickables([bassNote]);
+
+        new Formatter().joinVoices([bassVoice]).format([bassVoice], 120);
+        bassVoice.draw(context, bassStave);
+
+        // Connect staves
+        const connector = new StaveConnector(trebleStave, bassStave);
+        connector.setType("single").setContext(context).draw();
+      }
+
+      // 2. First and last spaces
+      function renderSpacesExample(notation = 'letter') {
+        const container = document.getElementById("ref-spaces");
+        container.innerHTML = ""; // Clear previous rendering
+        const { Renderer, Stave, StaveNote, Voice, Formatter, StaveConnector, Annotation } = Vex.Flow;
+
+        const renderer = new Renderer(container, Renderer.Backends.SVG);
+        renderer.resize(240, 200);
+        const context = renderer.getContext();
+
+        // Treble stave with F4 (first space), E5 (last space)
+        const trebleStave = new Stave(20, 20, 200);
+        trebleStave.addClef("treble").setContext(context).draw();
+
+        const trebleNotes = [new StaveNote({ keys: ["f/4"], duration: "h", clef: "treble" }), new StaveNote({ keys: ["e/5"], duration: "h", clef: "treble" })];
+
+        const trebleLabels = [getNoteLabel('F', 4, notation), getNoteLabel('E', 5, notation)];
+        trebleNotes.forEach((note, i) => {
+          const annotation = new Annotation(trebleLabels[i]);
+          annotation.setVerticalJustification(Annotation.VerticalJustify.BOTTOM);
+          note.addModifier(annotation, 0);
+        });
+
+        const trebleVoice = new Voice({ num_beats: 4, beat_value: 4 });
+        trebleVoice.setMode(Voice.Mode.SOFT);
+        trebleVoice.addTickables(trebleNotes);
+
+        new Formatter().joinVoices([trebleVoice]).format([trebleVoice], 150);
+        trebleVoice.draw(context, trebleStave);
+
+        // Bass stave with A2 (first space), G3 (last space)
+        const bassStave = new Stave(20, 100, 200);
+        bassStave.addClef("bass").setContext(context).draw();
+
+        const bassNotes = [new StaveNote({ keys: ["a/2"], duration: "h", clef: "bass" }), new StaveNote({ keys: ["g/3"], duration: "h", clef: "bass" })];
+
+        const bassLabels = [getNoteLabel('A', 2, notation), getNoteLabel('G', 3, notation)];
+        bassNotes.forEach((note, i) => {
+          const annotation = new Annotation(bassLabels[i]);
+          annotation.setVerticalJustification(Annotation.VerticalJustify.BOTTOM);
+          note.addModifier(annotation, 0);
+        });
+
+        const bassVoice = new Voice({ num_beats: 4, beat_value: 4 });
+        bassVoice.setMode(Voice.Mode.SOFT);
+        bassVoice.addTickables(bassNotes);
+
+        new Formatter().joinVoices([bassVoice]).format([bassVoice], 150);
+        bassVoice.draw(context, bassStave);
+
+        // Connect staves
+        const connector = new StaveConnector(trebleStave, bassStave);
+        connector.setType("single").setContext(context).draw();
+      }
+
+      // 3. First and last lines
+      function renderLinesExample(notation = 'letter') {
+        const container = document.getElementById("ref-lines");
+        container.innerHTML = ""; // Clear previous rendering
+        const { Renderer, Stave, StaveNote, Voice, Formatter, StaveConnector, Annotation } = Vex.Flow;
+
+        const renderer = new Renderer(container, Renderer.Backends.SVG);
+        renderer.resize(240, 200);
+        const context = renderer.getContext();
+
+        // Treble stave with E4 (first line), F5 (last line)
+        const trebleStave = new Stave(20, 20, 200);
+        trebleStave.addClef("treble").setContext(context).draw();
+
+        const trebleNotes = [new StaveNote({ keys: ["e/4"], duration: "h", clef: "treble" }), new StaveNote({ keys: ["f/5"], duration: "h", clef: "treble" })];
+
+        const trebleLabels = [getNoteLabel('E', 4, notation), getNoteLabel('F', 5, notation)];
+        trebleNotes.forEach((note, i) => {
+          const annotation = new Annotation(trebleLabels[i]);
+          annotation.setVerticalJustification(Annotation.VerticalJustify.BOTTOM);
+          note.addModifier(annotation, 0);
+        });
+
+        const trebleVoice = new Voice({ num_beats: 4, beat_value: 4 });
+        trebleVoice.setMode(Voice.Mode.SOFT);
+        trebleVoice.addTickables(trebleNotes);
+
+        new Formatter().joinVoices([trebleVoice]).format([trebleVoice], 150);
+        trebleVoice.draw(context, trebleStave);
+
+        // Bass stave with G2 (first line), A3 (last line)
+        const bassStave = new Stave(20, 100, 200);
+        bassStave.addClef("bass").setContext(context).draw();
+
+        const bassNotes = [new StaveNote({ keys: ["g/2"], duration: "h", clef: "bass" }), new StaveNote({ keys: ["a/3"], duration: "h", clef: "bass" })];
+
+        const bassLabels = [getNoteLabel('G', 2, notation), getNoteLabel('A', 3, notation)];
+        bassNotes.forEach((note, i) => {
+          const annotation = new Annotation(bassLabels[i]);
+          annotation.setVerticalJustification(Annotation.VerticalJustify.BOTTOM);
+          note.addModifier(annotation, 0);
+        });
+
+        const bassVoice = new Voice({ num_beats: 4, beat_value: 4 });
+        bassVoice.setMode(Voice.Mode.SOFT);
+        bassVoice.addTickables(bassNotes);
+
+        new Formatter().joinVoices([bassVoice]).format([bassVoice], 150);
+        bassVoice.draw(context, bassStave);
+
+        // Connect staves
+        const connector = new StaveConnector(trebleStave, bassStave);
+        connector.setType("single").setContext(context).draw();
+      }
+
+      // 4. A notes across octaves
+      function renderANotesExample(notation = 'letter') {
+        const container = document.getElementById("ref-a-notes");
+        container.innerHTML = ""; // Clear previous rendering
+        const { Renderer, Stave, StaveNote, Voice, Formatter, StaveConnector, Annotation } = Vex.Flow;
+
+        const renderer = new Renderer(container, Renderer.Backends.SVG);
+        renderer.resize(240, 200);
+        const context = renderer.getContext();
+
+        // Treble stave with A4, A5
+        const trebleStave = new Stave(20, 20, 200);
+        trebleStave.addClef("treble").setContext(context).draw();
+
+        const trebleNotes = [new StaveNote({ keys: ["a/4"], duration: "h", clef: "treble" }), new StaveNote({ keys: ["a/5"], duration: "h", clef: "treble" })];
+
+        const trebleLabels = [getNoteLabel('A', 4, notation), getNoteLabel('A', 5, notation)];
+        trebleNotes.forEach((note, i) => {
+          const annotation = new Annotation(trebleLabels[i]);
+          annotation.setVerticalJustification(Annotation.VerticalJustify.BOTTOM);
+          note.addModifier(annotation, 0);
+        });
+
+        const trebleVoice = new Voice({ num_beats: 4, beat_value: 4 });
+        trebleVoice.setMode(Voice.Mode.SOFT);
+        trebleVoice.addTickables(trebleNotes);
+
+        new Formatter().joinVoices([trebleVoice]).format([trebleVoice], 150);
+        trebleVoice.draw(context, trebleStave);
+
+        // Bass stave with A2, A3
+        const bassStave = new Stave(20, 100, 200);
+        bassStave.addClef("bass").setContext(context).draw();
+
+        const bassNotes = [new StaveNote({ keys: ["a/2"], duration: "h", clef: "bass" }), new StaveNote({ keys: ["a/3"], duration: "h", clef: "bass" })];
+
+        const bassLabels = [getNoteLabel('A', 2, notation), getNoteLabel('A', 3, notation)];
+        bassNotes.forEach((note, i) => {
+          const annotation = new Annotation(bassLabels[i]);
+          annotation.setVerticalJustification(Annotation.VerticalJustify.BOTTOM);
+          note.addModifier(annotation, 0);
+        });
+
+        const bassVoice = new Voice({ num_beats: 4, beat_value: 4 });
+        bassVoice.setMode(Voice.Mode.SOFT);
+        bassVoice.addTickables(bassNotes);
+
+        new Formatter().joinVoices([bassVoice]).format([bassVoice], 150);
+        bassVoice.draw(context, bassStave);
+
+        // Connect staves
+        const connector = new StaveConnector(trebleStave, bassStave);
+        connector.setType("single").setContext(context).draw();
+      }
+
+      // 5. Middle C (C4) on both clefs
+      function renderC4Example(notation = 'letter') {
+        const container = document.getElementById("ref-c4");
+        container.innerHTML = ""; // Clear previous rendering
+        const { Renderer, Stave, StaveNote, Voice, Formatter, StaveConnector, Annotation } = Vex.Flow;
+
+        const renderer = new Renderer(container, Renderer.Backends.SVG);
+        renderer.resize(240, 200);
+        const context = renderer.getContext();
+
+        // Treble stave with C4
+        const trebleStave = new Stave(20, 20, 200);
+        trebleStave.addClef("treble").setContext(context).draw();
+
+        const trebleNote = new StaveNote({ keys: ["c/4"], duration: "w", clef: "treble" });
+        const trebleAnnotation = new Annotation(getNoteLabel('C', 4, notation));
+        trebleAnnotation.setVerticalJustification(Annotation.VerticalJustify.BOTTOM);
+        trebleNote.addModifier(trebleAnnotation, 0);
+
+        const trebleVoice = new Voice({ num_beats: 4, beat_value: 4 });
+        trebleVoice.setMode(Voice.Mode.SOFT);
+        trebleVoice.addTickables([trebleNote]);
+
+        new Formatter().joinVoices([trebleVoice]).format([trebleVoice], 120);
+        trebleVoice.draw(context, trebleStave);
+
+        // Bass stave with C4
+        const bassStave = new Stave(20, 100, 200);
+        bassStave.addClef("bass").setContext(context).draw();
+
+        const bassNote = new StaveNote({ keys: ["c/4"], duration: "w", clef: "bass" });
+        const bassAnnotation = new Annotation(getNoteLabel('C', 4, notation));
+        bassAnnotation.setVerticalJustification(Annotation.VerticalJustify.BOTTOM);
+        bassNote.addModifier(bassAnnotation, 0);
+
+        const bassVoice = new Voice({ num_beats: 4, beat_value: 4 });
+        bassVoice.setMode(Voice.Mode.SOFT);
+        bassVoice.addTickables([bassNote]);
+
+        new Formatter().joinVoices([bassVoice]).format([bassVoice], 120);
+        bassVoice.draw(context, bassStave);
+
+        // Connect staves
+        const connector = new StaveConnector(trebleStave, bassStave);
+        connector.setType("single").setContext(context).draw();
+      }
+
+      // 6. C notes across octaves
+      function renderCNotesExample(notation = 'letter') {
+        const container = document.getElementById("ref-c-notes");
+        container.innerHTML = ""; // Clear previous rendering
+        const { Renderer, Stave, StaveNote, Voice, Formatter, StaveConnector, Annotation } = Vex.Flow;
+
+        const renderer = new Renderer(container, Renderer.Backends.SVG);
+        renderer.resize(240, 200);
+        const context = renderer.getContext();
+
+        // Treble stave with C5, C6
+        const trebleStave = new Stave(20, 20, 200);
+        trebleStave.addClef("treble").setContext(context).draw();
+
+        const trebleNotes = [new StaveNote({ keys: ["c/5"], duration: "h", clef: "treble" }), new StaveNote({ keys: ["c/6"], duration: "h", clef: "treble" })];
+
+        const trebleLabels = [getNoteLabel('C', 5, notation), getNoteLabel('C', 6, notation)];
+        trebleNotes.forEach((note, i) => {
+          const annotation = new Annotation(trebleLabels[i]);
+          annotation.setVerticalJustification(Annotation.VerticalJustify.BOTTOM);
+          note.addModifier(annotation, 0);
+        });
+
+        const trebleVoice = new Voice({ num_beats: 4, beat_value: 4 });
+        trebleVoice.setMode(Voice.Mode.SOFT);
+        trebleVoice.addTickables(trebleNotes);
+
+        new Formatter().joinVoices([trebleVoice]).format([trebleVoice], 150);
+        trebleVoice.draw(context, trebleStave);
+
+        // Bass stave with C2, C3
+        const bassStave = new Stave(20, 100, 200);
+        bassStave.addClef("bass").setContext(context).draw();
+
+        const bassNotes = [new StaveNote({ keys: ["c/2"], duration: "h", clef: "bass" }), new StaveNote({ keys: ["c/3"], duration: "h", clef: "bass" })];
+
+        const bassLabels = [getNoteLabel('C', 2, notation), getNoteLabel('C', 3, notation)];
+        bassNotes.forEach((note, i) => {
+          const annotation = new Annotation(bassLabels[i]);
+          annotation.setVerticalJustification(Annotation.VerticalJustify.BOTTOM);
+          note.addModifier(annotation, 0);
+        });
+
+        const bassVoice = new Voice({ num_beats: 4, beat_value: 4 });
+        bassVoice.setMode(Voice.Mode.SOFT);
+        bassVoice.addTickables(bassNotes);
+
+        new Formatter().joinVoices([bassVoice]).format([bassVoice], 150);
+        bassVoice.draw(context, bassStave);
+
+        // Connect staves
+        const connector = new StaveConnector(trebleStave, bassStave);
+        connector.setType("single").setContext(context).draw();
+      }
+
+      // Render all cheat sheets on page load
+      window.onload = function () {
+        renderAnchorNotes();
+        renderSpacesExample();
+        renderLinesExample();
+        renderANotesExample();
+        renderC4Example();
+        renderCNotesExample();
+      };
+    </script>
+  </body>
+</html>

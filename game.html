@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Note Memorization Game</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        text-align: center;
+        background-color: #FFFBF0;
+        color: #1A1A1A;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        min-height: 100vh;
+      }
+      #staff-container {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 800px;
+        padding: 20px;
+      }
+      #staff-container > div {
+        background-color: #FFFFFF;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 8px rgba(26, 35, 126, 0.1);
+      }
+      #buttons {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 20px;
+        width: 100%;
+        max-width: 800px;
+      }
+      button {
+        padding: 15px 25px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        border: 2px solid #2196F3;
+        background: #2196F3;
+        color: white;
+        border-radius: 5px;
+        transition: all 0.2s ease;
+        min-width: 80px;
+      }
+      button:hover:not(:disabled) {
+        background: #1976D2;
+        border-color: #1976D2;
+        transform: translateY(-2px);
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      dialog {
+        border: 2px solid #1A237E;
+        border-radius: 10px;
+        padding: 30px;
+        background-color: #FFFFFF;
+        box-shadow: 0 4px 16px rgba(26, 35, 126, 0.2);
+      }
+      dialog h2 {
+        color: #1A237E;
+        margin-top: 0;
+      }
+      dialog p {
+        font-size: 18px;
+        margin: 15px 0;
+      }
+      dialog button {
+        margin-top: 20px;
+      }
+      @media (max-width: 768px) {
+        #staff-container {
+          padding: 10px;
+        }
+        #staff-container > div {
+          padding: 20px;
+        }
+        #buttons {
+          gap: 8px;
+          padding: 15px;
+        }
+        button {
+          padding: 12px 20px;
+          font-size: 16px;
+          min-width: 70px;
+        }
+        dialog {
+          padding: 20px;
+          max-width: 90%;
+        }
+        dialog h2 {
+          font-size: 1.3em;
+        }
+        dialog p {
+          font-size: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="staff-container"></div>
+
+    <div id="buttons">
+      <button onclick="handleGuess('C')">C</button>
+      <button onclick="handleGuess('D')">D</button>
+      <button onclick="handleGuess('E')">E</button>
+      <button onclick="handleGuess('F')">F</button>
+      <button onclick="handleGuess('G')">G</button>
+      <button onclick="handleGuess('A')">A</button>
+      <button onclick="handleGuess('B')">B</button>
+    </div>
+
+    <dialog id="results-dialog">
+      <h2>Game Over!</h2>
+      <p>Correct: <span id="correct-count">0</span></p>
+      <p>Incorrect: <span id="incorrect-count">0</span></p>
+      <p>Accuracy: <span id="accuracy">0</span>%</p>
+      <button onclick="location.href='index.html'">Play One More Time</button>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.5/build/cjs/vexflow.js"></script>
+    <script>
+      // Parse query parameters from URL
+      function getSettings() {
+        const params = new URLSearchParams(window.location.search);
+        return {
+          clef: params.get("clef") || "both",
+          rounds: parseInt(params.get("rounds")) || 10,
+          notation: params.get("notation") || "letter",
+        };
+      }
+
+      const settings = getSettings();
+
+      // Helper function to convert note names to solfege
+      function getNoteDisplay(noteName, notation) {
+        const solfegeMap = {
+          'C': 'Do',
+          'D': 'Re',
+          'E': 'Mi',
+          'F': 'Fa',
+          'G': 'Sol',
+          'A': 'La',
+          'B': 'Si'
+        };
+
+        if (notation === 'solfege') {
+          return solfegeMap[noteName];
+        }
+        return noteName;
+      }
+
+      // Game state object
+      const game = {
+        currentRound: 0,
+        totalRounds: settings.rounds,
+        correctCount: 0,
+        incorrectCount: 0,
+        currentNote: null,
+        previousNote: null,
+        clefMode: settings.clef,
+      };
+
+      // Generate random note based on clef mode
+      function getRandomNote() {
+        const noteNames = ["C", "D", "E", "F", "G", "A", "B"];
+        let octaves;
+
+        // Filter octaves based on clef mode
+        switch (game.clefMode) {
+          case "treble":
+            octaves = [4, 5]; // C4-B5 (fixed to prevent excessive ledger lines)
+            break;
+          case "bass":
+            octaves = [2, 3, 4]; // C2-C4
+            break;
+          default: // 'both'
+            octaves = [2, 3, 4, 5]; // C2-B5 (fixed to prevent excessive ledger lines)
+        }
+
+        let newNote;
+        // Keep generating until we get a note different from the previous one
+        do {
+          const randomName = noteNames[Math.floor(Math.random() * noteNames.length)];
+          const randomOctave = octaves[Math.floor(Math.random() * octaves.length)];
+
+          newNote = {
+            name: randomName,
+            vexflow: randomName.toLowerCase() + "/" + randomOctave,
+            octave: randomOctave,
+          };
+        } while (
+          game.previousNote &&
+          newNote.vexflow === game.previousNote.vexflow
+        );
+
+        return newNote;
+      }
+
+      // Render grand staff with VexFlow
+      function renderStaff(noteData, highlightColor = null) {
+        const container = document.getElementById("staff-container");
+        const { Renderer, Stave, StaveNote, Voice, Formatter, StaveConnector } = Vex.Flow;
+
+        // Clear previous rendering
+        container.innerHTML = "";
+
+        // Create wrapper div for styling
+        const wrapper = document.createElement("div");
+        container.appendChild(wrapper);
+
+        // Create SVG renderer (optimized size with extra height for ledger lines)
+        const renderer = new Renderer(wrapper, Renderer.Backends.SVG);
+        renderer.resize(240, 220);
+        const context = renderer.getContext();
+
+        // Create treble stave (centered at x=20)
+        const trebleStave = new Stave(20, 30, 200);
+        trebleStave.addClef("treble").setContext(context).draw();
+
+        // Create bass stave (centered at x=20)
+        const bassStave = new Stave(20, 110, 200);
+        bassStave.addClef("bass").setContext(context).draw();
+
+        // Connect staves with single line
+        const connector = new StaveConnector(trebleStave, bassStave);
+        connector.setType("single").setContext(context).draw();
+
+        // Determine target clef and stave (C4 and above = treble, below C4 = bass)
+        const octave = parseInt(noteData.vexflow.split("/")[1]);
+        const clef = octave >= 4 ? "treble" : "bass";
+        const targetStave = clef === "treble" ? trebleStave : bassStave;
+
+        // Create note
+        const staveNote = new StaveNote({
+          keys: [noteData.vexflow],
+          duration: "w",
+          clef: clef,
+        });
+
+        // Apply highlighting if provided
+        if (highlightColor) {
+          staveNote.setStyle({
+            fillStyle: highlightColor,
+            strokeStyle: highlightColor,
+          });
+        }
+
+        // Create voice with SOFT mode and render
+        const voice = new Voice({ num_beats: 4, beat_value: 4 });
+        voice.setMode(Voice.Mode.SOFT);
+        voice.addTickables([staveNote]);
+
+        // Reduced width for centering the note in the middle of staff
+        new Formatter().joinVoices([voice]).format([voice], 120);
+        voice.draw(context, targetStave);
+      }
+
+      // Render grand staff with TWO notes (correct and guessed) for wrong answers
+      function renderStaffWithTwoNotes(correctNote, guessedNoteName) {
+        // Create guessed note object
+        const guessedNote = {
+          name: guessedNoteName,
+          vexflow: guessedNoteName.toLowerCase() + "/" + correctNote.octave,
+          octave: correctNote.octave,
+        };
+
+        const container = document.getElementById("staff-container");
+        const { Renderer, Stave, StaveNote, Voice, Formatter, StaveConnector } =
+          Vex.Flow;
+
+        // Clear previous rendering
+        container.innerHTML = "";
+
+        // Create wrapper div for styling
+        const wrapper = document.createElement("div");
+        container.appendChild(wrapper);
+
+        // Create SVG renderer (optimized size with extra height for ledger lines)
+        const renderer = new Renderer(wrapper, Renderer.Backends.SVG);
+        renderer.resize(240, 220);
+        const context = renderer.getContext();
+
+        // Create treble stave (centered at x=20)
+        const trebleStave = new Stave(20, 30, 200);
+        trebleStave.addClef("treble").setContext(context).draw();
+
+        // Create bass stave (centered at x=20)
+        const bassStave = new Stave(20, 110, 200);
+        bassStave.addClef("bass").setContext(context).draw();
+
+        // Connect staves with single line
+        const connector = new StaveConnector(trebleStave, bassStave);
+        connector.setType("single").setContext(context).draw();
+
+        // Determine target clef and stave
+        const octave = correctNote.octave;
+        const clef = octave >= 4 ? "treble" : "bass";
+        const targetStave = clef === "treble" ? trebleStave : bassStave;
+
+        // Create TWO notes as whole notes on the same beat
+        const correctStaveNote = new StaveNote({
+          keys: [correctNote.vexflow],
+          duration: "w", // whole note
+          clef: clef,
+        });
+        // Leave black (default)
+
+        const guessedStaveNote = new StaveNote({
+          keys: [guessedNote.vexflow],
+          duration: "w", // whole note
+          clef: clef,
+        });
+        guessedStaveNote.setStyle({
+          fillStyle: "#F44336",
+          strokeStyle: "#F44336",
+        });
+
+        // Create two separate voices to render notes at the same position
+        const voice1 = new Voice({ num_beats: 4, beat_value: 4 });
+        voice1.setMode(Voice.Mode.SOFT);
+        voice1.addTickables([correctStaveNote]);
+
+        const voice2 = new Voice({ num_beats: 4, beat_value: 4 });
+        voice2.setMode(Voice.Mode.SOFT);
+        voice2.addTickables([guessedStaveNote]);
+
+        // Format both voices together so they render at the same position
+        new Formatter().joinVoices([voice1, voice2]).format([voice1, voice2], 120);
+        voice1.draw(context, targetStave);
+        voice2.draw(context, targetStave);
+      }
+
+      // Enable or disable all buttons
+      function enableButtons(enabled) {
+        const buttons = document.querySelectorAll("#buttons button");
+        buttons.forEach((btn) => {
+          btn.disabled = !enabled;
+        });
+      }
+
+      // Start a new round
+      function startNewRound() {
+        // Store previous note before generating new one
+        game.previousNote = game.currentNote;
+
+        // Generate random note (will be different from previous)
+        game.currentNote = getRandomNote();
+
+        // Render staff with the note (no highlight)
+        renderStaff(game.currentNote);
+
+        // Enable buttons
+        enableButtons(true);
+      }
+
+      // Handle user's guess
+      function handleGuess(guessedName) {
+        // Disable buttons to prevent multiple clicks
+        enableButtons(false);
+
+        // Check if correct
+        const isCorrect = guessedName === game.currentNote.name;
+
+        // Update score
+        if (isCorrect) {
+          game.correctCount++;
+        } else {
+          game.incorrectCount++;
+        }
+
+        // Show feedback: green for correct, two notes (black+red) for incorrect
+        if (isCorrect) {
+          renderStaff(game.currentNote, "#4CAF50");
+        } else {
+          renderStaffWithTwoNotes(game.currentNote, guessedName);
+        }
+
+        // Auto-advance after 1 second
+        setTimeout(() => {
+          game.currentRound++;
+
+          // Check if game is over
+          if (game.currentRound >= game.totalRounds) {
+            // Update dialog elements
+            document.getElementById("correct-count").innerText = game.correctCount;
+            document.getElementById("incorrect-count").innerText = game.incorrectCount;
+            const accuracy = Math.round((game.correctCount / game.totalRounds) * 100);
+            document.getElementById("accuracy").innerText = accuracy;
+
+            // Show results dialog
+            document.getElementById("results-dialog").showModal();
+          } else {
+            // Continue to next round
+            startNewRound();
+          }
+        }, 1000);
+      }
+
+      // Handle keyboard input (desktop only)
+      function handleKeyboardInput(event) {
+        // Only process if buttons are enabled (game is waiting for input)
+        const buttons = document.querySelectorAll("#buttons button");
+        if (buttons[0].disabled) return;
+
+        const key = event.key.toUpperCase();
+        const validNotes = ["C", "D", "E", "F", "G", "A", "B"];
+
+        if (validNotes.includes(key)) {
+          handleGuess(key);
+        }
+      }
+
+      // Initialize game on page load
+      function initGame() {
+        game.currentRound = 0;
+        game.correctCount = 0;
+        game.incorrectCount = 0;
+        startNewRound();
+      }
+
+      // Start game when page loads
+      window.onload = function () {
+        // Update button labels based on notation setting
+        const buttons = document.querySelectorAll("#buttons button");
+        const noteNames = ["C", "D", "E", "F", "G", "A", "B"];
+        buttons.forEach((button, index) => {
+          button.textContent = getNoteDisplay(noteNames[index], settings.notation);
+        });
+
+        initGame();
+
+        // Add keyboard support for desktop (not mobile)
+        const hasPhysicalKeyboard =
+          !("ontouchstart" in window) || navigator.maxTouchPoints === 0;
+
+        if (hasPhysicalKeyboard) {
+          document.addEventListener("keypress", handleKeyboardInput);
+        }
+      };
+    </script>
+  </body>
+</html>
