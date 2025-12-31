@@ -238,9 +238,17 @@
         const connector = new StaveConnector(trebleStave, bassStave);
         connector.setType("single").setContext(context).draw();
 
-        // Determine target clef and stave (C4 and above = treble, below C4 = bass)
+        // Determine target clef and stave based on game mode
         const octave = parseInt(noteData.vexflow.split("/")[1]);
-        const clef = octave >= 4 ? "treble" : "bass";
+        let clef;
+        if (game.clefMode === "treble") {
+          clef = "treble";
+        } else if (game.clefMode === "bass") {
+          clef = "bass";
+        } else {
+          // For "both" mode, auto-select based on octave (C4 and above = treble, below C4 = bass)
+          clef = octave >= 4 ? "treble" : "bass";
+        }
         const targetStave = clef === "treble" ? trebleStave : bassStave;
 
         // Create note
@@ -304,9 +312,17 @@
         const connector = new StaveConnector(trebleStave, bassStave);
         connector.setType("single").setContext(context).draw();
 
-        // Determine target clef and stave
+        // Determine target clef and stave based on game mode
         const octave = correctNote.octave;
-        const clef = octave >= 4 ? "treble" : "bass";
+        let clef;
+        if (game.clefMode === "treble") {
+          clef = "treble";
+        } else if (game.clefMode === "bass") {
+          clef = "bass";
+        } else {
+          // For "both" mode, auto-select based on octave (C4 and above = treble, below C4 = bass)
+          clef = octave >= 4 ? "treble" : "bass";
+        }
         const targetStave = clef === "treble" ? trebleStave : bassStave;
 
         // Create TWO notes as whole notes on the same beat
